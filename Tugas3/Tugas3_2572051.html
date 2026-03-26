@@ -1,0 +1,351 @@
+<!-- 2572051 - Timothy Hestu Susanto -->
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile - Timothy Hestu Susanto</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Fira Code", "Courier New", monospace;
+        background-color: #0d1117; /* Background sangat gelap */
+        color: #c9d1d9; /* Warna teks utama abu-abu terang */
+        line-height: 1.6;
+      }
+
+      nav {
+        background-color: #161b22;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.2rem 5%;
+        border-bottom: 1px solid #30363d;
+      }
+
+      .nav-brand {
+        color: #58a6ff;
+        font-weight: 700;
+        font-size: 1.2rem;
+        text-decoration: none;
+      }
+
+      .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 1.5rem;
+      }
+
+      .nav-links a {
+        color: #8b949e;
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: color 0.2s;
+      }
+
+      .nav-links a:hover {
+        color: #c9d1d9;
+      }
+
+      main {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      .profile-card {
+        background-color: #161b22;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid #30363d;
+        margin-bottom: 3rem;
+      }
+
+      .banner {
+        height: 150px;
+        background: linear-gradient(90deg, #58a6ff, #3178c6);
+      }
+
+      .profile-content {
+        padding: 0 2rem 2rem 2rem;
+      }
+
+      .avatar-container {
+        position: relative;
+        width: max-content;
+        margin-top: -50px;
+        margin-bottom: 1rem;
+      }
+
+      .avatar {
+        width: 100px;
+        height: 100px;
+        background-color: #21262d;
+        border-radius: 50%;
+        border: 4px solid #161b22;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 3rem;
+      }
+
+      .online-badge {
+        position: absolute;
+        bottom: 5px;
+        right: -15px;
+        background-color: #238636;
+        color: #ffffff;
+        font-size: 0.7rem;
+        padding: 2px 8px;
+        border-radius: 12px;
+        border: 2px solid #161b22;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .online-badge::before {
+        content: "";
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        background-color: #3fb950;
+        border-radius: 50%;
+      }
+
+      .profile-name {
+        font-size: 1.5rem;
+        color: #c9d1d9;
+        margin-bottom: 0.2rem;
+      }
+
+      .profile-role {
+        color: #58a6ff;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+      }
+
+      .profile-bio {
+        color: #8b949e;
+        font-size: 0.9rem;
+        max-width: 600px;
+        margin-bottom: 1.5rem;
+      }
+
+      .profile-stats {
+        display: flex;
+        gap: 3rem;
+        border-top: 1px solid #30363d;
+        padding-top: 1.5rem;
+      }
+
+      .stat-item {
+        text-align: center;
+      }
+
+      .stat-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #c9d1d9;
+      }
+
+      .stat-label {
+        font-size: 0.8rem;
+        color: #8b949e;
+      }
+
+      .skills-section {
+        margin-bottom: 3rem;
+      }
+
+      .skills-list {
+        display: flex;
+        gap: 0.8rem;
+        overflow-x: auto;
+        padding-bottom: 12px;
+
+        scrollbar-width: thin;
+        scrollbar-color: #30363d transparent;
+      }
+
+      .skills-list::-webkit-scrollbar {
+        height: 6px;
+      }
+      .skills-list::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .skills-list::-webkit-scrollbar-thumb {
+        background: #30363d;
+        border-radius: 10px;
+      }
+      .skills-list::-webkit-scrollbar-thumb:hover {
+        background: #58a6ff;
+      }
+
+      .skill-badge {
+        background-color: #21262d;
+        color: #58a6ff;
+        padding: 0.4rem 1rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        border: 1px solid #30363d;
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .project-card {
+        background-color: #161b22;
+        border: 1px solid #30363d;
+        border-radius: 8px;
+        padding: 1.5rem;
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+      }
+
+      .project-card h3 {
+        color: #c9d1d9;
+        font-size: 1.1rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .project-card p {
+        color: #8b949e;
+        font-size: 0.85rem;
+      }
+
+      .project-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(31, 111, 235, 0.92);
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: bold;
+        font-size: 1.1rem;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        z-index: 10;
+      }
+
+      .project-card:hover .project-overlay {
+        opacity: 1;
+      }
+
+      footer {
+        text-align: center;
+        padding: 2rem;
+        color: #8b949e;
+        font-size: 0.8rem;
+        border-top: 1px solid #30363d;
+        margin-top: 2rem;
+      }
+      .section-title {
+        color: #3178c6;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="#" class="nav-brand">&lt;DevProfile /&gt;</a>
+      <ul class="nav-links">
+        <li><a href="#">Profile</a></li>
+        <li><a href="#skill">Skills</a></li>
+        <li><a href="#project">Projects</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <section class="profile-card">
+        <div class="banner"></div>
+        <div class="profile-content">
+          <div class="avatar-container">
+            <div class="avatar">👨‍💻</div>
+            <div class="online-badge">Online</div>
+          </div>
+
+          <h1 class="profile-name">Timothy Hestu Susanto</h1>
+          <h2 class="profile-role">Full-Stack Developer</h2>
+          <p class="profile-bio">
+            Passionate about building clean, fast, and beautiful web
+            applications.<br />Coffee-fueled coder. Open source enthusiast.
+          </p>
+
+          <div class="profile-stats">
+            <div class="stat-item">
+              <div class="stat-value">24</div>
+              <div class="stat-label">Projects</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">3</div>
+              <div class="stat-label">Years Exp</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">8</div>
+              <div class="stat-label">Languages</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="skills-section">
+        <h2 id="skill" class="section-title">&lt;Skills /&gt;</h2>
+        <div class="skills-list">
+          <span class="skill-badge">HTML</span>
+          <span class="skill-badge">CSS</span>
+          <span class="skill-badge">JavaScript</span>
+          <span class="skill-badge">PHP</span>
+          <span class="skill-badge">MySQL</span>
+          <span class="skill-badge">React</span>
+          <span class="skill-badge">Node.js</span>
+          <span class="skill-badge">Git</span>
+          <span class="skill-badge">Docker</span>
+          <span class="skill-badge">Linux</span>
+        </div>
+      </section>
+
+      <section class="projects-section">
+        <h2 id="project" class="section-title">&lt;Projects /&gt;</h2>
+        <div class="projects-grid">
+          <div class="project-card">
+            <div class="project-overlay">View Project</div>
+            <h3>Weather App</h3>
+            <p>Real-time weather using OpenWeather API</p>
+          </div>
+
+          <div class="project-card">
+            <div class="project-overlay">View Project</div>
+            <h3>Task Manager</h3>
+            <p>A Kanban-style productivity board</p>
+          </div>
+
+          <div class="project-card">
+            <div class="project-overlay">View Project</div>
+            <h3>E-Commerce Store</h3>
+            <p>Full-stack shop with cart and checkout</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>© 2572051 - Timothy Hestu Susanto</footer>
+  </body>
+</html>

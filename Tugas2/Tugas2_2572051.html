@@ -1,0 +1,263 @@
+<!-- 2572051-Timothy Hestu Susanto -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menu-2572051</title>
+    <style>
+      body {
+        box-sizing: border-box;
+        margin: 0px;
+        font-family: sans-serif;
+      }
+      header {
+        background: linear-gradient(135deg, #3e2723, #795548, #d7ccc8);
+        color: white;
+        padding-top: 200px;
+        padding-bottom: 20px;
+        padding-left: 50px;
+        text-align: left;
+        bottom: 0;
+      }
+      text p {
+        margin-top: -20px;
+        color: #f5c842;
+      }
+      nav {
+        display: flex;
+        justify-content: right;
+        position: sticky;
+        top: 0;
+        background-color: #3b2314;
+      }
+      nav h3 {
+        margin-right: 1050px;
+        color: #f5c842;
+      }
+      nav a {
+        color: white;
+        padding: 15px;
+        text-decoration: none;
+      }
+
+      a:hover {
+        color: #f5c842;
+      }
+
+      main {
+        width: 60%;
+        margin-left: 250px;
+      }
+      hr {
+        height: 2px;
+        background-color: #f5c842;
+        border-color: #f5c842;
+      }
+      .card {
+        display: flex;
+        gap: 15px;
+      }
+      .item {
+        border: 1px;
+        background-color: gainsboro;
+        width: 2000px;
+        border-radius: 10px;
+        padding-left: 10px;
+        margin-bottom: 40px;
+      }
+      .item:hover {
+        background-color: gray;
+      }
+      .harga {
+        color: #f5c842;
+        margin-left: 70%;
+        margin-top: -5px;
+      }
+      .item p {
+        margin-top: -20px;
+        font-size: small;
+      }
+
+      img {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+      footer {
+        background-color: #3b2314;
+        color: white;
+        text-align: center;
+        padding: 40px;
+        margin-top: 40px;
+      }
+      .bawah {
+        background-color: white;
+        border: 1px;
+        border-radius: 15px;
+        width: auto;
+        height: 150px;
+        color: #3b2314;
+        margin-left: 400px;
+        margin-right: 400px;
+        padding-top: 40px;
+        padding-left: 40px;
+        text-align: left;
+      }
+      .pentol {
+        background-color: #f5c842;
+        width: 13%;
+        height: 15%;
+        border-radius: 30px;
+        padding-left: 12px;
+        margin-left: 380px;
+        margin-top: -150px;
+      }
+      .dropdown {
+        position: relative;
+        margin-top: 16px;
+      }
+      .submenu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: #3b2314;
+        padding: 10px;
+      }
+      .submenu a {
+        display: block;
+        color: white;
+        text-decoration: none;
+        margin: 5px 0;
+      }
+      .dropdown:hover .submenu {
+        display: block;
+      }
+      .footer {
+        display: flex;
+        justify-content: center;
+        position: sticky;
+        top: 0;
+        background-color: #251914;
+        color: white;
+      }
+      @media screen and (max-width: 600px) {
+        article {
+          flex: 100%;
+        }
+        nav {
+          flex-direction: column;
+        }
+        nav a {
+          width: 100%;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav>
+      <h3>☕CafeMenu</h3>
+      <a href="#">Home</a>
+      <div class="dropdown">
+        <a href="#">Menu▾</a>
+
+        <div class="submenu">
+          <a href="#">Drinks</a>
+          <a href="#">Food</a>
+          <a href="#">Desserts</a>
+        </div>
+      </div>
+      <a href="#">About</a>
+    </nav>
+    <header>
+      <text>
+        <h1>Welcome to CafeMenu☕</h1>
+        <p>Good coffe, Good vibes. Always.</p>
+      </text>
+    </header>
+
+    <main>
+      <div class="menu">
+        <h3>☕Drinks</h3>
+        <hr />
+        <div class="card">
+          <div class="item">
+            <h5>Espresso</h5>
+            <p>Rich and bold single shot.</p>
+            <h5 class="harga">Rp. 25.000</h5>
+          </div>
+          <div class="item">
+            <h5>Cappucino</h5>
+            <p>Espresso with steamed milk foam.</p>
+            <h5 class="harga">Rp. 35.000</h5>
+          </div>
+          <div class="item">
+            <h5>Matcha Latte</h5>
+            <p>Japanese green tea with oat milk.</p>
+            <h5 class="harga">Rp. 40.000</h5>
+          </div>
+        </div>
+      </div>
+      <div class="menu">
+        <h3>🥪Food</h3>
+        <hr />
+        <div class="card">
+          <div class="item">
+            <h5>Avocado toast.</h5>
+            <p>Soursough, avocado poached egg.</p>
+            <h5 class="harga">Rp. 55.000</h5>
+          </div>
+          <div class="item">
+            <h5>Club Sanwich</h5>
+            <p>Triple decker with chicken and beacon.</p>
+            <h5 class="harga">Rp. 65.000</h5>
+          </div>
+          <div class="item">
+            <h5>Caesar Salad</h5>
+            <p>Romaine, croutons, parmesan.</p>
+            <h5 class="harga">Rp. 50.000</h5>
+          </div>
+        </div>
+      </div>
+      <div class="menu">
+        <h3>🍰Desserts</h3>
+        <hr />
+        <div class="card">
+          <div class="item">
+            <h5>Tiramisu</h5>
+            <p>Classic Italian coffee desert.</p>
+            <h5 class="harga">Rp. 45.000</h5>
+          </div>
+          <div class="item">
+            <h5>Lemon Cheesecake</h5>
+            <p>Creamy and tangy, graham crust.</p>
+            <h5 class="harga">Rp. 50.000</h5>
+          </div>
+          <div class="item">
+            <h5>Brownies</h5>
+            <p>Warm chocolate fudge brownie.</p>
+            <h5 class="harga">Rp. 10.000</h5>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <h3></h3>
+      <div class="bawah">
+        <h3>About Us</h3>
+        <p>avkxgavavkgvhacxcahxvaoshxvajvxkasvxhgahasigxcaigscx</p>
+        <div class="pentol">
+          <h5>Est.2020</h5>
+        </div>
+      </div>
+    </footer>
+    <nav class="footer">
+      <p>&copy; 2572051-Timothy hestu Susanto</p>
+    </nav>
+  </body>
+</html>
